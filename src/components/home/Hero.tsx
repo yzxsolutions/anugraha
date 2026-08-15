@@ -10,14 +10,14 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero/hero-saree.jpg"
-          alt="Indian textile and fashion collection at Anugraha Textiles Bengaluru"
+          alt="Elegant Indian silk saree collection at Anugraha Textiles Bengaluru"
           fill
           priority
-          className="object-cover object-[center_25%] sm:object-[center_30%] md:object-center scale-105"
+          className="object-cover object-[center_35%] sm:object-[center_40%] lg:object-[center_45%]"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/92 via-maroon-dark/75 to-maroon-dark/45" />
-        <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/60 via-transparent to-maroon-dark/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-maroon-dark/94 via-maroon-dark/78 to-maroon-dark/50" />
+        <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/70 via-maroon-dark/20 to-maroon-dark/25" />
       </div>
 
       <div className="relative w-full container mx-auto px-4 sm:px-6 lg:px-8 pt-[5.5rem] pb-12 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20">
