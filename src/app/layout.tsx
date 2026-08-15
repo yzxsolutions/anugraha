@@ -57,14 +57,14 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/whatsapp-card.jpg",
         width: 1200,
         height: 630,
         alt: "Anugraha Textiles — 60+ Years of Trust. Quality. Value.",
         type: "image/jpeg",
       },
       {
-        url: "/whatsapp-card.jpg",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Anugraha Textiles Bengaluru",
@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Anugraha Textiles Bengaluru",
     description: siteConfig.description,
-    images: ["/og-image.jpg"],
+    images: ["/whatsapp-card.jpg"],
   },
   robots: {
     index: true,
