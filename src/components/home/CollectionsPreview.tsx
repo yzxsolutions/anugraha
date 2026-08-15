@@ -24,6 +24,11 @@ export default function CollectionsPreview() {
               description={collection.description}
               image={collection.image}
               index={index}
+              imagePosition={
+                "imagePosition" in collection
+                  ? collection.imagePosition
+                  : undefined
+              }
             />
           ))}
         </div>

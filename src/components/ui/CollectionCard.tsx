@@ -9,6 +9,7 @@ interface CollectionCardProps {
   image: string;
   index?: number;
   showButton?: boolean;
+  imagePosition?: string;
 }
 
 export default function CollectionCard({
@@ -17,6 +18,7 @@ export default function CollectionCard({
   image,
   index = 0,
   showButton = true,
+  imagePosition = "object-center",
 }: CollectionCardProps) {
   return (
     <FadeIn delay={index * 0.08}>
@@ -26,10 +28,10 @@ export default function CollectionCard({
             src={image}
             alt={`${title} collection at Anugraha Textiles`}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-700"
+            className={`object-cover ${imagePosition} group-hover:scale-105 transition-transform duration-700`}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/80 via-maroon-dark/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-t from-maroon-dark/90 via-maroon-dark/30 to-transparent" />
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">

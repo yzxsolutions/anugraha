@@ -21,8 +21,8 @@ export default function CollectionsPage() {
       <PageHero
         title="Discover Our Collections"
         subtitle="Quality garments selected with experience, refreshed with today's fashion."
-        image="/images/collections/indian-fashion.jpg"
-        imageAlt="Anugraha Textiles fashion collections in Bengaluru"
+        image="/images/collections/sarees-silk.jpg"
+        imageAlt="Anugraha Textiles saree collection in Bengaluru"
       />
 
       <section className="py-20 md:py-28 bg-cream">
@@ -36,6 +36,11 @@ export default function CollectionsPage() {
                 image={collection.image}
                 index={index}
                 showButton={true}
+                imagePosition={
+                  "imagePosition" in collection
+                    ? collection.imagePosition
+                    : undefined
+                }
               />
             ))}
           </div>

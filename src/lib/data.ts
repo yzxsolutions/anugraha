@@ -117,7 +117,8 @@ export const collections = [
     title: "Sarees",
     description:
       "A curated selection of sarees for every celebration and everyday elegance.",
-    image: "/images/collections/sarees.jpg",
+    image: "/images/collections/sarees-silk.jpg",
+    imagePosition: "object-[center_15%]",
   },
   {
     slug: "traditional-wear",
