@@ -1,8 +1,10 @@
 export const siteConfig = {
   name: "Anugraha Textiles",
+  url: "https://anugrahatextiles.com",
+  domain: "anugrahatextiles.com",
   tagline: "60+ Years of Trust. Quality. Value.",
   description:
-    "Anugraha Textiles — a trusted Bengaluru textile destination since 1963. Quality garments, contemporary fashion, and exceptional value under one trusted name.",
+    "Anugraha Textiles — a trusted Bengaluru textile destination since 1963. Quality garments, contemporary fashion, and exceptional value. Visit anugrahatextiles.com.",
   instagram: {
     handle: "@anugraha.textiles",
     url: "https://www.instagram.com/anugraha.textiles?igsh=dWx3aTZqNjByc2Rt",

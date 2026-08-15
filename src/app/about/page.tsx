@@ -3,12 +3,15 @@ import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import FadeIn from "@/components/ui/FadeIn";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us",
   description:
     "Discover the Anugraha Textiles story — from our founding in 1963 in Jalahalli to becoming a trusted Bengaluru textile destination serving generations of customers.",
-};
+  path: "/about",
+  keywords: ["Anugraha Textiles history", "textile store since 1963"],
+});
 
 export default function AboutPage() {
   return (

@@ -3,12 +3,19 @@ import PageHero from "@/components/ui/PageHero";
 import StoreCard from "@/components/ui/StoreCard";
 import FadeIn from "@/components/ui/FadeIn";
 import { stores } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Our Stores",
   description:
     "Find Anugraha Textiles stores in Bengaluru — Adugodi and Nagarbhavi locations. Visit us for quality textiles, garments and fashion.",
-};
+  path: "/stores",
+  keywords: [
+    "Anugraha Textiles Adugodi",
+    "Anugraha Textiles Nagarbhavi",
+    "textile store near me Bangalore",
+  ],
+});
 
 export default function StoresPage() {
   return (

@@ -3,6 +3,7 @@ import { Playfair_Display, DM_Sans } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { siteConfig, stores } from "@/lib/data";
+import { SITE_URL, SEO_KEYWORDS, defaultOgImages } from "@/lib/seo";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -18,23 +19,20 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://anugrahatextiles.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Anugraha Textiles Bengaluru | 60+ Years of Trust & Quality",
     template: "%s | Anugraha Textiles Bengaluru",
   },
   description: siteConfig.description,
-  keywords: [
-    "Anugraha Textiles Bangalore",
-    "Anugraha Textiles Bengaluru",
-    "textile shop in Bangalore",
-    "clothing store Bangalore",
-    "textile store Bengaluru",
-    "garments shop Bangalore",
-    "saree shop Bangalore",
-    "family clothing store Bangalore",
-    "affordable textiles Bangalore",
-  ],
+  applicationName: siteConfig.name,
+  authors: [{ name: siteConfig.name, url: SITE_URL }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  keywords: SEO_KEYWORDS,
+  alternates: {
+    canonical: SITE_URL,
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -52,25 +50,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: SITE_URL,
     siteName: siteConfig.name,
     title: "Anugraha Textiles Bengaluru | 60+ Years of Trust & Quality",
     description: siteConfig.description,
-    images: [
-      {
-        url: "/whatsapp-card.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Anugraha Textiles — 60+ Years of Trust. Quality. Value.",
-        type: "image/jpeg",
-      },
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Anugraha Textiles Bengaluru",
-        type: "image/jpeg",
-      },
-    ],
+    images: defaultOgImages,
   },
   twitter: {
     card: "summary_large_image",
@@ -81,10 +65,49 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   other: {
     "msapplication-TileColor": "#7B2D3B",
     "theme-color": "#7B2D3B",
+  },
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: siteConfig.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/anugraha-logo.png`,
+  description: siteConfig.description,
+  foundingDate: "1963",
+  sameAs: [siteConfig.instagram.url],
+  contactPoint: stores.map((store) => ({
+    "@type": "ContactPoint",
+    telephone: store.phoneTel,
+    contactType: "customer service",
+    areaServed: "IN",
+    availableLanguage: ["English", "Kannada", "Hindi"],
+  })),
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteConfig.name,
+  url: SITE_URL,
+  description: siteConfig.description,
+  inLanguage: "en-IN",
+  publisher: {
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: SITE_URL,
   },
 };
 
@@ -94,7 +117,9 @@ const localBusinessSchema = {
   name: siteConfig.name,
   description: siteConfig.description,
   foundingDate: "1963",
-  url: "https://anugrahatextiles.com",
+  url: SITE_URL,
+  image: `${SITE_URL}/whatsapp-card.jpg`,
+  logo: `${SITE_URL}/images/anugraha-logo.png`,
   sameAs: [siteConfig.instagram.url],
   areaServed: {
     "@type": "City",
@@ -120,13 +145,20 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const structuredData = [organizationSchema, websiteSchema, localBusinessSchema];
+
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <head>
+        <link rel="canonical" href={SITE_URL} />
+        <meta property="og:site_name" content={siteConfig.name} />
+        <meta property="og:url" content={SITE_URL} />
+        <meta name="twitter:domain" content={siteConfig.domain} />
+        <meta name="twitter:url" content={SITE_URL} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
+            __html: JSON.stringify(structuredData),
           }}
         />
       </head>

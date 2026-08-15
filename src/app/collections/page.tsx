@@ -5,12 +5,15 @@ import CollectionCard from "@/components/ui/CollectionCard";
 import Button from "@/components/ui/Button";
 import FadeIn from "@/components/ui/FadeIn";
 import { collections } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Collections",
   description:
     "Explore Anugraha Textiles collections — Women's Wear, Men's Wear, Sarees, Traditional Wear, Fabrics and more. Quality garments refreshed monthly in Bengaluru.",
-};
+  path: "/collections",
+  keywords: ["sarees Bangalore", "mens wear Bengaluru", "womens wear textiles"],
+});
 
 export default function CollectionsPage() {
   return (

@@ -6,12 +6,15 @@ import ContactForm from "@/components/ui/ContactForm";
 import Button from "@/components/ui/Button";
 import FadeIn from "@/components/ui/FadeIn";
 import { siteConfig, stores } from "@/lib/data";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Us",
   description:
-    "Contact Anugraha Textiles Bengaluru. Call us, visit our stores, or send us a message. We'd love to hear from you.",
-};
+    "Contact Anugraha Textiles Bengaluru at anugrahatextiles.com. Call us, visit our stores, or send us a message. We'd love to hear from you.",
+  path: "/contact",
+  keywords: ["contact Anugraha Textiles", "Anugraha Textiles phone number"],
+});
 
 export default function ContactPage() {
   return (
