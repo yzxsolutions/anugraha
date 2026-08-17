@@ -77,6 +77,7 @@ export const metadata: Metadata = {
   other: {
     "msapplication-TileColor": "#7B2D3B",
     "theme-color": "#7B2D3B",
+    "facebook-domain-verification": "teaguqf7h8cto9wzt27wanperdv99o",
   },
 };
 
@@ -167,6 +168,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="canonical" href={SITE_URL} />
+        <meta
+          name="facebook-domain-verification"
+          content="teaguqf7h8cto9wzt27wanperdv99o"
+        />
         <meta property="og:site_name" content={siteConfig.name} />
         <meta property="og:url" content={SITE_URL} />
         <meta name="twitter:domain" content={siteConfig.domain} />
