@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   other: {
     "msapplication-TileColor": "#7B2D3B",
     "theme-color": "#7B2D3B",
-    "facebook-domain-verification": "teaguqf7h8cto9wzt27wanperdv99o",
+    "facebook-domain-verification": "1l3rnlq7jobxnhc5t47uw7n860ew66",
   },
 };
 
@@ -170,7 +170,7 @@ export default function RootLayout({
         <link rel="canonical" href={SITE_URL} />
         <meta
           name="facebook-domain-verification"
-          content="teaguqf7h8cto9wzt27wanperdv99o"
+          content="1l3rnlq7jobxnhc5t47uw7n860ew66"
         />
         <meta property="og:site_name" content={siteConfig.name} />
         <meta property="og:url" content={SITE_URL} />
